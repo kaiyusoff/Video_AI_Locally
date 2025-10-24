@@ -1,0 +1,139 @@
+syntax = "proto3";
+
+package video_analyzer;
+
+// Main service for video analysis
+service VideoAnalyzer {
+  // Upload a video file
+  rpc UploadVideo(stream VideoChunk) returns (UploadResponse);
+  
+  // Send a chat message/query
+  rpc SendMessage(ChatRequest) returns (ChatResponse);
+  
+  // Get chat history
+  rpc GetChatHistory(HistoryRequest) returns (HistoryResponse);
+  
+  // Generate a document (PDF/PPT)
+  rpc GenerateDocument(DocumentRequest) returns (DocumentResponse);
+  
+  // Stream processing status
+  rpc StreamStatus(StatusRequest) returns (stream StatusUpdate);
+}
+
+// Video upload messages
+message VideoChunk {
+  bytes content = 1;
+  string filename = 2;
+  int64 total_size = 3;
+  int32 chunk_number = 4;
+}
+
+message UploadResponse {
+  bool success = 1;
+  string video_id = 2;
+  string message = 3;
+  VideoMetadata metadata = 4;
+}
+
+message VideoMetadata {
+  string filename = 1;
+  int64 duration_seconds = 2;
+  int32 width = 3;
+  int32 height = 4;
+  float fps = 5;
+  string format = 6;
+}
+
+// Chat messages
+message ChatRequest {
+  string message = 1;
+  string video_id = 2;
+  string session_id = 3;
+  map<string, string> context = 4;
+}
+
+message ChatResponse {
+  string response = 1;
+  string message_id = 2;
+  ResponseType type = 3;
+  repeated Attachment attachments = 4;
+  ClarificationRequest clarification = 5;
+  int64 timestamp = 6;
+}
+
+enum ResponseType {
+  TEXT = 0;
+  TRANSCRIPTION = 1;
+  VISUAL_ANALYSIS = 2;
+  DOCUMENT_GENERATED = 3;
+  CLARIFICATION_NEEDED = 4;
+  ERROR = 5;
+}
+
+message Attachment {
+  string type = 1;  // "image", "pdf", "pptx", "json"
+  string url = 2;
+  string title = 3;
+  bytes data = 4;
+}
+
+message ClarificationRequest {
+  string question = 1;
+  repeated string options = 2;
+  string context = 3;
+}
+
+// Chat history
+message HistoryRequest {
+  string session_id = 1;
+  int32 limit = 2;
+  int64 before_timestamp = 3;
+}
+
+message HistoryResponse {
+  repeated ChatMessage messages = 1;
+  bool has_more = 2;
+}
+
+message ChatMessage {
+  string message_id = 1;
+  string role = 2;  // "user" or "assistant"
+  string content = 3;
+  int64 timestamp = 4;
+  repeated Attachment attachments = 5;
+}
+
+// Document generation
+message DocumentRequest {
+  string video_id = 1;
+  DocumentType doc_type = 2;
+  string session_id = 3;
+  repeated string include_sections = 4;
+  map<string, string> options = 5;
+}
+
+enum DocumentType {
+  PDF = 0;
+  POWERPOINT = 1;
+}
+
+message DocumentResponse {
+  bool success = 1;
+  string file_path = 2;
+  string download_url = 3;
+  string message = 4;
+  bytes file_data = 5;
+}
+
+// Status streaming
+message StatusRequest {
+  string task_id = 1;
+}
+
+message StatusUpdate {
+  string task_id = 1;
+  string status = 2;  // "processing", "completed", "failed"
+  int32 progress = 3;  // 0-100
+  string current_step = 4;
+  string message = 5;
+}

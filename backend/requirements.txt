@@ -1,0 +1,46 @@
+# Core Dependencies
+grpcio==1.60.0
+grpcio-tools==1.60.0
+protobuf==4.25.1
+
+# OpenVINO and AI
+openvino==2024.0.0
+openvino-dev==2024.0.0
+optimum[openvino]==1.16.0
+
+# Video and Audio Processing
+opencv-python==4.9.0.80
+moviepy==1.0.3
+ffmpeg-python==0.2.0
+
+# AI Models and ML
+torch==2.1.2
+torchvision==0.16.2
+transformers==4.36.2
+ultralytics==8.1.11  # YOLOv8
+pillow==10.2.0
+numpy==1.26.3
+
+# OCR
+easyocr==1.7.1
+paddleocr==2.7.0.3
+
+# Document Generation
+reportlab==4.0.9
+python-pptx==0.6.23
+Pillow==10.2.0
+
+# Utilities
+python-dotenv==1.0.0
+pydantic==2.5.3
+aiofiles==23.2.1
+asyncio==3.4.3
+
+# Logging and Monitoring
+loguru==0.7.2
+tqdm==4.66.1
+
+# Testing
+pytest==7.4.4
+pytest-asyncio==0.23.3
+pytest-mock==3.12.0

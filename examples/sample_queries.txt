@@ -1,0 +1,354 @@
+# Example Queries & Use Cases
+
+## Sample Queries by Category
+
+### 1. Transcription Queries
+
+```
+"Transcribe this video"
+"What did they say in the video?"
+"Convert the audio to text"
+"Give me a transcript of the conversation"
+"What was discussed in the video?"
+```
+
+**Expected Output:**
+- Full transcription with timestamps
+- Speaker diarization (if multiple speakers)
+- Word-level accuracy
+
+---
+
+### 2. Visual Analysis Queries
+
+```
+"What objects are visible in the video?"
+"Describe what you see"
+"What's happening in this video?"
+"Identify all the people and objects"
+"What's in the background?"
+```
+
+**Expected Output:**
+- List of detected objects with confidence scores
+- Scene descriptions
+- Temporal information (when objects appear)
+
+---
+
+### 3. OCR & Graph Detection
+
+```
+"Extract any text shown in the video"
+"Are there any graphs or charts?"
+"Read the text on screen"
+"What numbers or data are displayed?"
+"Describe the graphs shown"
+```
+
+**Expected Output:**
+- Extracted text with timestamps
+- Graph type classification (line, bar, pie, etc.)
+- Data descriptions
+
+---
+
+### 4. Document Generation
+
+```
+"Create a PDF summary of this video"
+"Generate a PowerPoint with key points"
+"Make a report including transcription and analysis"
+"Export everything to PDF"
+"Create presentation slides from this video"
+```
+
+**Expected Output:**
+- Professional PDF or PowerPoint file
+- Structured content with sections
+- Embedded images and data
+
+---
+
+### 5. Combined/Complex Queries
+
+```
+"Transcribe the video and create a PDF report"
+"What objects are shown and what are people saying?"
+"Analyze the video and generate a PowerPoint"
+"Extract all text, graphs, and create a summary document"
+"Tell me everything about this video and save it as PDF"
+```
+
+**Expected Output:**
+- Multi-step processing
+- Comprehensive analysis
+- Combined results in requested format
+
+---
+
+## Example Use Cases
+
+### Use Case 1: Meeting Recording Analysis
+
+**Video**: 5-minute team meeting recording
+
+**Queries:**
+1. "Transcribe this meeting"
+2. "What were the main topics discussed?"
+3. "Create a meeting summary PDF with action items"
+
+**Output:**
+- Full transcription
+- AI-generated summary highlighting key points
+- PDF document with:
+  - Meeting date/time
+  - Attendees (if identifiable)
+  - Discussion points
+  - Action items
+  - Transcription appendix
+
+---
+
+### Use Case 2: Presentation Review
+
+**Video**: PowerPoint presentation recording
+
+**Queries:**
+1. "Extract all text from the slides"
+2. "What graphs or charts are shown?"
+3. "Create a PowerPoint with the main points"
+
+**Output:**
+- All slide text with timestamps
+- Graph descriptions:
+  - "Bar chart showing quarterly revenue at 0:45"
+  - "Line graph depicting growth trend at 2:15"
+- PowerPoint file with:
+  - Title slide
+  - Key points extracted
+  - Screenshots of important slides
+  - Summary slide
+
+---
+
+### Use Case 3: Training Video Analysis
+
+**Video**: Product demonstration/tutorial
+
+**Queries:**
+1. "What objects are demonstrated?"
+2. "Transcribe the instructions"
+3. "Generate a PDF training guide"
+
+**Output:**
+- List of products/items shown
+- Step-by-step transcription
+- PDF guide with:
+  - Introduction
+  - Equipment list
+  - Step-by-step instructions
+  - Screenshots
+  - Tips and notes
+
+---
+
+### Use Case 4: Conference Talk Summary
+
+**Video**: 10-minute conference presentation
+
+**Queries:**
+1. "Summarize this presentation"
+2. "What key points were made?"
+3. "Are there any statistics or numbers mentioned?"
+4. "Create a summary report"
+
+**Output:**
+- Executive summary
+- Key points bullet list
+- Statistics extracted from speech and slides
+- PDF report ready to share
+
+---
+
+### Use Case 5: Product Review Analysis
+
+**Video**: Product unboxing/review
+
+**Queries:**
+1. "What products are shown?"
+2. "What did the reviewer say?"
+3. "Create a review summary PDF"
+
+**Output:**
+- Product identification
+- Pros/cons mentioned
+- Key features discussed
+- Formatted PDF summary
+
+---
+
+## Testing Checklist
+
+### Basic Functionality
+- [ ] Video upload works
+- [ ] Transcription produces accurate text
+- [ ] Object detection identifies common objects
+- [ ] OCR extracts visible text
+- [ ] PDF generation creates valid file
+- [ ] PowerPoint generation creates valid file
+
+### Chat Interface
+- [ ] Messages appear correctly
+- [ ] Chat history persists
+- [ ] Clarification prompts work
+- [ ] File attachments are downloadable
+- [ ] Loading indicators show during processing
+
+### Edge Cases
+- [ ] Very short video (< 10 seconds)
+- [ ] Video with no audio
+- [ ] Video with no clear objects
+- [ ] Video with no text
+- [ ] Multiple simultaneous requests
+
+---
+
+## Sample Video Suggestions
+
+### For Testing Transcription
+- Record yourself reading a paragraph
+- Use a news clip with clear audio
+- Meeting recording with multiple speakers
+
+### For Testing Object Detection
+- Record your workspace (laptop, phone, coffee cup, etc.)
+- Kitchen/cooking video
+- Product demonstration
+
+### For Testing OCR/Graphs
+- Screen recording of PowerPoint presentation
+- Excel dashboard walkthrough
+- News broadcast with charts/graphics
+
+### For Comprehensive Testing
+- Tutorial video with voice-over and on-screen text
+- Product review with unboxing
+- Business presentation with slides and speaker
+
+---
+
+## Performance Expectations
+
+### Processing Times (1-minute video)
+
+| Task | Expected Time | Notes |
+|------|---------------|-------|
+| Upload | 5-10 seconds | Depends on file size |
+| Transcription | 20-40 seconds | Whisper-base on CPU |
+| Object Detection | 10-20 seconds | 1 FPS sampling |
+| OCR | 15-30 seconds | 2 FPS sampling |
+| PDF Generation | 5-10 seconds | After data collection |
+| Full Analysis | 60-90 seconds | All tasks combined |
+
+### Accuracy Expectations
+
+| Task | Expected Accuracy | Notes |
+|------|-------------------|-------|
+| Transcription | 85-95% | English, clear audio |
+| Object Detection | 70-90% | Common objects |
+| OCR | 80-95% | Clear, readable text |
+| Graph Detection | 60-80% | Simple charts |
+
+---
+
+## Example Session Transcript
+
+```
+User: [Uploads meeting_recording.mp4]
+AI: Video uploaded successfully! What would you like to know about it?
+
+User: Transcribe this video
+AI: [Processing... 25 seconds]
+Here's the transcription:
+
+"Hello everyone, thank you for joining today's quarterly review meeting. 
+As you can see on the slide, our Q3 revenue grew by 25% compared to last quarter..."
+[Full transcription continues]
+
+User: What objects are visible?
+AI: [Processing... 15 seconds]
+👁️ Visual Analysis:
+
+Detected Objects:
+- person (confidence: 95%)
+- laptop (confidence: 87%)
+- projector screen (confidence: 82%)
+- whiteboard (confidence: 78%)
+
+Scene Descriptions:
+- Person presenting at desk with laptop (at 0:05)
+- Projector screen showing revenue chart (at 0:35)
+
+User: Are there any graphs in the video?
+AI: [Processing... 20 seconds]
+📊 Text & Graph Analysis:
+
+Graphs Detected:
+- bar_chart: Quarterly revenue comparison (at 0:35)
+- line_chart: Customer growth trend (at 1:05)
+
+Detected Text:
+- "Q3 Results" (at 0:30)
+- "Revenue Growth: +25%" (at 0:40)
+
+User: Create a PowerPoint with the key points
+AI: [Generating... 30 seconds]
+✅ PPTX Generated Successfully!
+
+I've created a presentation with:
+- Title slide: "Q3 Review Meeting Summary"
+- Key metrics and achievements
+- Screenshots of important charts
+- Transcription highlights
+- Summary slide
+
+[Download PowerPoint]
+
+User: Thanks! Can you summarize our discussion so far?
+AI: Here's a summary of our conversation:
+
+1. You uploaded a quarterly review meeting video
+2. I transcribed the full audio (Q3 results presentation)
+3. Identified visual elements: laptop, projector, whiteboard
+4. Detected 2 graphs showing revenue and customer growth
+5. Generated a PowerPoint presentation with key points
+
+The meeting discussed Q3 performance with a 25% revenue increase.
+Would you like me to create a PDF report as well?
+```
+
+---
+
+## Tips for Best Results
+
+### Video Quality
+- Use well-lit videos for better object detection
+- Clear audio improves transcription accuracy
+- Steady camera helps with text extraction
+- Recommended resolution: 720p or higher
+
+### Query Formulation
+- Be specific: "Transcribe the first 30 seconds" vs "What's in the video?"
+- Use natural language: "What did they say about the budget?" works well
+- Combine tasks: "Transcribe and create a summary PDF"
+
+### Performance Optimization
+- Keep videos under 2 minutes for faster processing
+- Higher quality source = better accuracy
+- Close other applications during processing
+- Use specific queries instead of "analyze everything"
+
+---
+
+**Have fun analyzing videos! 🎬✨**
